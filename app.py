@@ -78,7 +78,11 @@ if "ideas" not in st.session_state:
     st.markdown("""
 <div class="about">
   <h2>Where today's excellence meets tomorrow's ambition</h2>
-  <p>Great companies must run today's business and build tomorrow's at the same time. This lab helps you do both.</p>
+  <p>An AI innovation coach that helps leaders grow today's business and build tomorrow's, inside the normal organisation.</p>
+  <p>1. Enter your company, industry and function on the left.<br>
+  2. Click <b>Give me ideas</b> to get 3 Exploitation and 3 Exploration ideas.<br>
+  3. Pick one idea to see opportunities, threats, a verdict and a first small experiment.<br>
+  4. Use it to build your shortlist and decide with confidence.</p>
 </div>
 """, unsafe_allow_html=True)
     c1, c2 = st.columns(2)
@@ -90,7 +94,6 @@ if "ideas" not in st.session_state:
         with st.container(border=True):
             st.subheader("🚀 Exploration")
             st.write("Bold bets on new business models for tomorrow. You get 3 ideas.")
-    st.caption("Fill in the left panel and click Give me ideas. Then pick one idea to see opportunities, threats and a first small test.")
     st.stop()
 
 # ---------- Show the ideas as cards in two columns ----------
