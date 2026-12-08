@@ -29,8 +29,8 @@ except Exception:
 if not api_key:
     st.error("The AI key is missing. Add GEMINI_API_KEY in the app's Secrets settings.")
     st.stop()
-# Give up after 90 seconds instead of spinning forever
-client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=90000, retry_options=types.HttpRetryOptions(attempts=2)))
+# Give up after 30 seconds instead of spinning forever
+client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=30000, retry_options=types.HttpRetryOptions(attempts=1)))
 
 def ask_ai(note):
     try:
@@ -43,7 +43,6 @@ def ask_ai(note):
 
 # ---------- Side panel: the manager's details ----------
 with st.sidebar:
-    st.header("👤 About you")
     company = st.text_input("Your company", placeholder="e.g. Unilever")
     industry = st.text_input("Your industry", placeholder="e.g. consumer goods")
     department = st.selectbox("Your function", ["Marketing", "Sales", "Operations / Supply chain", "R&D / Product", "Finance", "HR", "Legal", "IT / Digital", "Strategy / General management"])
@@ -79,28 +78,19 @@ if "ideas" not in st.session_state:
     st.markdown("""
 <div class="about">
   <h2>Where today's excellence meets tomorrow's ambition</h2>
-  <p>Great companies rarely fail for lack of ideas. They falter when the demands of today quietly consume the future.
-  <b>Innovation Idea Lab</b> helps senior leaders master both at once: refining the core business while seeding the next engine of growth.
-  This is the essence of the ambidextrous organisation.</p>
-  <p>In a matter of minutes, it turns your company, industry and function into six tailored ideas: three that elevate what you already do best,
-  and three bold bets on new business models. Then it puts the idea of your choice to the test, with the opportunities and threats ahead,
-  a clear verdict, and a first experiment you can launch inside your own organisation, without waiting for a separate innovation unit.</p>
-  <p class="sign">Not a chatbot. A strategic thinking partner, grounded in proven innovation frameworks.</p>
+  <p>Great companies must run today's business and build tomorrow's at the same time. This lab helps you do both.</p>
 </div>
 """, unsafe_allow_html=True)
-    c1, c2, c3 = st.columns(3)
+    c1, c2 = st.columns(2)
     with c1:
         with st.container(border=True):
-            st.subheader("1. Tell us about you")
-            st.write("Fill in your company, industry and function on the left.")
+            st.subheader("🔧 Exploitation")
+            st.write("Make today's business better: faster, cheaper, stronger. You get 3 ideas.")
     with c2:
         with st.container(border=True):
-            st.subheader("2. Get 6 ideas")
-            st.write("3 ideas to improve today's business, and 3 new bets.")
-    with c3:
-        with st.container(border=True):
-            st.subheader("3. Decide")
-            st.write("Pick one idea for opportunities, threats and a first small test.")
+            st.subheader("🚀 Exploration")
+            st.write("Bold bets on new business models for tomorrow. You get 3 ideas.")
+    st.caption("Fill in the left panel and click Give me ideas. Then pick one idea to see opportunities, threats and a first small test.")
     st.stop()
 
 # ---------- Show the ideas as cards in two columns ----------
