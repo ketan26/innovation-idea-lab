@@ -10,8 +10,8 @@ def ask_ai(note):
 st.title("Innovation Idea Lab")
 st.write("For senior managers: find innovation ideas for your company, then analyse one before you decide.")
 
-company = st.text_input("Your company", "Danone")
-industry = st.text_input("Your industry", "dairy and plant-based food")
+company = st.text_input("Your company", placeholder="e.g. Unilever")
+industry = st.text_input("Your industry", placeholder="e.g. consumer goods")
 department = st.selectbox("Your function", ["Marketing", "Sales", "Operations / Supply chain", "R&D / Product", "Finance", "HR", "IT / Digital", "Strategy / General management"])
 
 st.header("Step 1: Get ideas")
