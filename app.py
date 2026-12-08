@@ -12,7 +12,7 @@ st.write("For senior managers: find innovation ideas for your company, then anal
 
 company = st.text_input("Your company", placeholder="e.g. Unilever")
 industry = st.text_input("Your industry", placeholder="e.g. consumer goods")
-department = st.selectbox("Your function", ["Marketing", "Sales", "Operations / Supply chain", "R&D / Product", "Finance", "HR", "IT / Digital", "Strategy / General management"])
+department = st.selectbox("Your function", ["Marketing", "Sales", "Operations / Supply chain", "R&D / Product", "Finance", "HR", "IT / Digital", "Strategy / General management","Legal"])
 
 st.header("Step 1: Get ideas")
 if st.button("Give me ideas"):
